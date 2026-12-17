@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">PW Storage Explorer</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_investigation">Investigation</string>
+    <string name="nav_videos">Videos</string>
+    <string name="nav_diagnostics">Diagnostics</string>
+    <string name="nav_settings">Settings</string>
+    <string name="pw_package_name">xyz.penpencil.physicswala</string>
+</resources>

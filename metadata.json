@@ -1,0 +1,6 @@
+{
+  "name": "PW Storage Explorer",
+  "description": "Android storage investigation, file signature analysis, and offline media diagnostics explorer for Physics Wallah downloads.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
