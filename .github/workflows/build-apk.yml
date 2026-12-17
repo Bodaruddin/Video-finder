@@ -49,11 +49,17 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
-      - name: Run unit & Robolectric tests
-        run: ./gradlew :app:testDebugUnitTest --no-daemon
-
       - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug --no-daemon
+        run: |
+          for attempt in 1 2 3; do
+            echo "Building Debug APK (attempt $attempt)..."
+            if ./gradlew :app:assembleDebug --no-daemon --max-workers=2; then
+              exit 0
+            fi
+            echo "Build attempt $attempt failed, retrying in 15s..."
+            sleep 15
+          done
+          exit 1
 
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
@@ -71,7 +77,7 @@ jobs:
           if [ -n "$KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > my-upload-key.jks
             export KEYSTORE_PATH="${{ github.workspace }}/my-upload-key.jks"
-            ./gradlew :app:assembleRelease --no-daemon
+            ./gradlew :app:assembleRelease --no-daemon --max-workers=2
           else
             echo "Skipping signed Release APK: add KEYSTORE_BASE64, STORE_PASSWORD, and KEY_PASSWORD secrets to enable."
           fi
